@@ -21,6 +21,8 @@ from routers import posts, users
 
 from config import settings
 
+from pathlib import Path
+
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
@@ -34,7 +36,11 @@ app = FastAPI(lifespan=lifespan)
 
 app.mount("/static" , StaticFiles(directory="static"), name="static")
 
-app.mount("/media", StaticFiles(directory="media"), name="media")
+
+MEDIA_DIR = Path("media")
+MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+
+app.mount("/media", StaticFiles(directory=str(MEDIA_DIR)), name="media")
 
 templates = Jinja2Templates(directory = "templates")
 
