@@ -1,0 +1,1 @@
+# it remain empty. it is not required in modern python but it helps tools like liners and type checkers so it's still best practice
